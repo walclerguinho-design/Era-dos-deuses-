@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1208">
+<title>{{TITULO}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Alegreya+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: épico mitológico, RTS clássico
+   COLOUR and TYPE: pergaminho, bronze e ouro sobre madeira escura; Cinzel nos títulos, Alegreya Sans no resto */
+:root{--wood:#2b1d10;--wood2:#3d2a16;--brz:#b8873b;--gold:#f2c94c;--parch:#f3e3bf;--tx:#f5ead2;--mut:#c9b48a;--bad:#ff6b5b;--ok:#7bd88f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--tx);font:14px/1.3 "Alegreya Sans",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+#game{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#cv{width:100%;height:100%;display:block;touch-action:none;cursor:default}
+.mapw{position:relative;min-height:0}
+/* barra superior */
+.top{display:flex;align-items:center;gap:6px;padding:4px max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));background:linear-gradient(#4a3219,#2b1d10);border-bottom:2px solid var(--brz);box-shadow:0 2px 8px #000a;z-index:3;overflow-x:auto}
+.res{display:flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;background:#0005;border:1px solid #ffffff1a;font-weight:800;font-size:15px;white-space:nowrap}
+.res i{font-style:normal;font-size:15px}
+.res.pop{color:#e9dcc0}.res.full{color:var(--bad)}
+.age{margin-left:auto;font:900 14px Cinzel,serif;color:var(--gold);white-space:nowrap;padding:0 6px;text-shadow:0 1px 0 #000}
+.tbtn{background:#0005;border:1px solid #ffffff22;border-radius:6px;min-height:30px;padding:0 9px;font-weight:800;white-space:nowrap}
+.tbtn.on{background:var(--gold);color:#2b1d10}
+/* poderes */
+.pw{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.pw button{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 35% 30%,#fff3,#000a);font-size:22px;position:relative;box-shadow:0 0 12px #f2c94c66}
+.pw button.used{filter:grayscale(1);opacity:.4;box-shadow:none}
+.pw button.arm{background:var(--gold);animation:pulse 1s infinite}
+.wor{width:46px;height:20px;border-radius:6px;background:#000a;border:1px solid var(--gold);position:relative;overflow:hidden;text-align:center;font:900 11px/18px Cinzel,serif;color:var(--gold)}.wor i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}.wor b{position:relative}
+.pw button.ab{width:40px;height:40px;border-radius:10px;font-size:17px;margin-left:3px;border-color:#c9a24a;box-shadow:none}.pw button.ab.lock{opacity:.45}.pw button.ab.cd{filter:grayscale(.8)}.pw button em{position:absolute;left:0;right:0;bottom:-2px;font:800 10px sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 2px #000}
+.pw button small{position:absolute;left:52px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;font-weight:800;background:#000a;padding:2px 6px;border-radius:4px;display:none}
+.pw button:hover small{display:block}
+@keyframes pulse{50%{box-shadow:0 0 22px #f2c94c}}
+.idle{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.idle button{min-height:38px;padding:0 10px;border-radius:8px;border:1px solid var(--brz);background:#2b1d10dd;font-weight:800}
+.idle button.on{background:var(--gold);color:#2b1d10}
+.msg{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;gap:4px;align-items:center;pointer-events:none;z-index:2;width:min(92%,560px)}
+.msg div{background:#000b;border:1px solid var(--brz);border-radius:8px;padding:5px 12px;font-weight:700;transition:opacity .5s;text-align:center}
+.msg div.b{border-color:var(--bad);color:#ffd2cc}.msg div.g{border-color:var(--gold);color:#ffe9a8}
+/* painel inferior */
+.bot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:6px;padding:6px max(8px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:linear-gradient(#3d2a16,#22170b);border-top:2px solid var(--brz);z-index:3;height:min(34vh,168px)}
+.panel{background:#0006;border:1px solid #ffffff1a;border-radius:8px;padding:6px;overflow:auto;position:relative}
+.info h3{margin:0;font:900 14px Cinzel,serif;color:var(--gold)}
+.info .sub{font-size:12px;color:var(--mut)}
+.hpb{height:7px;background:#0008;border-radius:4px;overflow:hidden;margin:4px 0}.hpb i{display:block;height:100%;background:linear-gradient(#7bd88f,#3c9a52)}
+.stats{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:12px;color:#e9dcc0}
+.qrow{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.qrow span{width:30px;height:30px;border-radius:6px;background:#0008;border:1px solid var(--brz);display:grid;place-items:center;font-size:16px;position:relative}
+.qrow span i{position:absolute;left:0;bottom:0;height:3px;background:var(--gold)}
+.selgrid{display:flex;flex-wrap:wrap;gap:3px}.selgrid span{min-width:30px;height:26px;padding:0 4px;border-radius:5px;background:#0008;border:1px solid #ffffff22;display:grid;place-items:center;font-size:12px;font-weight:800}
+.cmds{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:4px;align-content:start}
+.cmds button{min-height:50px;border-radius:7px;border:1px solid var(--brz);background:linear-gradient(#5a3e1f,#2f200f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10.5px;font-weight:800;line-height:1.05;padding:2px;text-align:center;position:relative}
+.cmds button b{font-size:19px;line-height:1}
+.cmds button:disabled{opacity:.38}
+.cmds button.on{background:var(--gold);color:#2b1d10}
+.cmds button .c{font-size:9.5px;color:#f3d79a;font-weight:700}
+.tip{position:fixed;z-index:30;background:#120c05f2;border:1px solid var(--gold);border-radius:8px;padding:7px 9px;font-size:12.5px;max-width:260px;pointer-events:none;display:none}
+#mm{width:100%;height:100%;display:block;border-radius:6px;cursor:pointer;touch-action:none;image-rendering:auto}
+.mmw{width:min(30vh,160px);aspect-ratio:1;padding:3px;background:#0008;border:2px solid var(--brz);border-radius:8px}
+/* telas */
+.scr{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:14px;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#4a3219,#120b05 70%)}
+.scr.on{display:grid}
+.box{width:min(980px,100%);background:linear-gradient(#f6e7c4,#e4cc98);color:#2b1d10;border:3px solid #6b4a22;border-radius:12px;padding:16px;box-shadow:0 20px 60px #000c}
+.box h1{margin:0;text-align:center;font:900 clamp(30px,6vw,56px)/1 Cinzel,serif;color:#5a3a12;letter-spacing:.04em;text-shadow:0 2px 0 #fff8}
+.box h2{margin:10px 0 6px;font:900 18px Cinzel,serif;color:#5a3a12}
+.box p{margin:6px 0}
+.mrow{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;margin:6px 0;align-items:stretch}.mrow>b{font-family:Cinzel,serif;align-self:center}.mrow .civ{padding:7px}.mrow .civ small{display:block}
+@media(max-width:600px){.mrow{grid-template-columns:1fr 1fr}.mrow>b{grid-column:1/-1}}
+.civs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.civ{border:2px solid #8a6a3a;border-radius:10px;padding:10px;background:#fff6;cursor:pointer;text-align:left}
+.civ.on{border-color:#c0392b;background:#fff;box-shadow:0 0 0 3px #c0392b55}
+.civ b{font:900 17px Cinzel,serif;display:block}.civ small{display:block;color:#5a4a30;font-size:12.5px}
+.civ .g{font-size:30px;float:right}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:4px}.seg button{border:2px solid #8a6a3a;background:#fff6;border-radius:8px;min-height:38px;padding:0 12px;font-weight:800;color:#2b1d10}.seg button.on{background:#5a3a12;color:#f6e7c4}
+.go{min-height:50px;padding:0 28px;border:0;border-radius:10px;background:linear-gradient(#c0392b,#8a2318);color:#fff;font:900 18px Cinzel,serif;box-shadow:0 4px 0 #5a160f}
+.gods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.god{border:2px solid #8a6a3a;border-radius:12px;padding:12px;background:#fff7;cursor:pointer;text-align:left;color:#2b1d10}
+.god:hover{border-color:#c0392b;background:#fff}
+.god b{font:900 22px Cinzel,serif;display:block}.god .ic{font-size:40px;float:right}
+.god ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.help{font-size:13.5px;columns:2 260px}
+@media (max-width:700px){.bot{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;height:min(40vh,170px)}.info .stats{display:none}.cmds{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}.cmds button{min-height:46px}.gods{grid-template-columns:1fr}}
+@media (orientation:portrait) and (max-width:700px){.rot{display:block!important}}
+@media (max-height:500px){.msg div{font-size:12px;padding:3px 8px}.pw button{width:38px;height:38px;font-size:18px}.idle button{min-height:32px;font-size:12px;padding:0 8px}.top .res{font-size:13px;padding:1px 6px}}
+.rot{display:none;position:absolute;left:50%;bottom:8px;transform:translateX(-50%);background:#000b;padding:4px 10px;border-radius:8px;font-size:12px;z-index:2;pointer-events:none}
+
+/* ===== HUD inspirado na arte: painéis azul-noite com moldura dourada e grega ===== */
+:root{--navy:#0d1a2a;--navy2:#162a40;--gold2:#e6c26a;--goldd:#8a6a2a}
+.top{background:linear-gradient(#1b3048,#0d1a2a);border-bottom:3px double var(--gold2);box-shadow:0 3px 10px #000c,inset 0 -1px 0 #000}
+.top .res{background:linear-gradient(#0b1622,#13263a);border:1px solid var(--goldd);box-shadow:inset 0 1px 0 #ffffff14;color:#f4ead2}
+.top .age{margin-left:auto;padding:3px 16px;border:2px solid var(--gold2);border-radius:14px 14px 18px 18px;background:radial-gradient(ellipse at 50% 0,#24405f,#0d1a2a);color:var(--gold2);letter-spacing:.06em;box-shadow:0 0 10px #e6c26a44,inset 0 0 6px #000;max-width:34vw;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;min-width:0}
+.top .tbtn{background:linear-gradient(#1b3048,#0d1a2a);border:1px solid var(--gold2);color:var(--gold2);flex-shrink:0}
+.top .tbtn.on{background:var(--gold2);color:#0d1a2a}
+.top .res,.top .tbtn{flex-shrink:0}
+.bot{background:linear-gradient(#13263a,#0a1520)!important;border-top:3px double var(--gold2)!important}
+.panel{padding-top:13px!important;background:linear-gradient(#10213a,#0a1626)!important;border:2px solid #b8913f!important;box-shadow:inset 0 0 0 1px #000,inset 0 0 0 3px #3a2c12,0 2px 8px #000a!important;position:relative;color:#efe3c6}
+.panel::before{content:'';position:absolute;left:6px;right:6px;top:2px;height:8px;opacity:.75;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'><path d='M0 7H5V1H13V5H9V3' fill='none' stroke='%23c9a24a' stroke-width='1.3'/><path d='M13 7H24' stroke='%23c9a24a' stroke-width='1.3'/></svg>") repeat-x}
+.info h3{color:var(--gold2)!important;font-family:Cinzel,serif}
+.info .sub{color:#cdbf9f!important}
+.cmds button{background:linear-gradient(#1d3552,#0d1a2a)!important;border:2px solid #b8913f!important;color:#f4ead2!important;box-shadow:inset 0 0 0 1px #000,0 2px 4px #0008!important;border-radius:6px!important}
+.cmds button:hover:not(:disabled){border-color:var(--gold2)!important;box-shadow:0 0 8px #e6c26a88,inset 0 0 0 1px #000!important}
+.cmds button:disabled{opacity:.45}
+.cmds button .c{color:#e6c26a!important}
+.mmw{display:flex;align-items:center;justify-content:center;background:transparent!important}
+#mm{border-radius:50%!important;border:4px solid #b8913f!important;box-shadow:0 0 0 2px #000,0 0 0 5px #6b5220,0 0 14px #000,inset 0 0 18px #000!important;background:#05090f!important}
+.idle button{background:linear-gradient(#1b3048,#0d1a2a)!important;border:2px solid #b8913f!important;color:#f4ead2!important;box-shadow:inset 0 0 0 1px #000,0 2px 6px #000a!important}
+.idle button.on{background:var(--gold2)!important;color:#0d1a2a!important}
+.msg div{background:linear-gradient(#162a40ee,#0d1a2aee)!important;border:1px solid var(--gold2)!important;color:#f4ead2!important}
+.pw button.ab{border-radius:8px!important;background:linear-gradient(#1d3552,#0d1a2a)!important;border:2px solid #b8913f!important}
+.wor{background:#0d1a2a!important;border-color:var(--gold2)!important}
+.tip{background:#0d1a2af2!important;border:1px solid var(--gold2)!important;color:#f4ead2!important}
+.box h1{background:linear-gradient(#fff2c4,#e6c26a 45%,#9a7428);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-stroke:1px #5a3d10;letter-spacing:.06em;filter:drop-shadow(0 2px 0 #3a2508)}
+.artbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.artbar select{padding:6px;border-radius:6px;font-weight:700}
+.artbar .tbtn,.artc .tbtn{background:#2b1d10;color:#f2e3b0;border:1px solid #c9a24a;cursor:pointer;display:inline-flex;align-items:center;min-height:28px}
+.artgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.artc{background:#f6ecd6;border:2px solid #c9a24a;border-radius:8px;padding:6px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
+.artc.ext{border-color:#2f9e44;box-shadow:0 0 0 2px #2f9e4455}
+.artc canvas{background:#e9dfc8;border-radius:4px}
+.artc code{font-size:10px;color:#6b4a22;word-break:break-all}
+.artc div{display:flex;gap:4px}
+@media (max-width:760px){.top .res{font-size:12px!important;padding:1px 5px!important;gap:2px}.top .age{font-size:11px;padding:2px 8px;max-width:26vw}.top .tbtn{min-height:26px;padding:0 6px;font-size:12px}}
+</style>
+</head>
+<body>
+<div id="game" style="display:none">
+ <div class="top" id="top"></div>
+ <div class="mapw"><canvas id="cv"></canvas><div class="pw" id="pw"></div><div class="idle" id="idle"><button id="bIdle">😴 Ocioso</button><button id="bArmy">⚔ Exército</button><button id="bBox">⬚ Caixa</button><button id="bArt">🎨 Arte</button></div><div class="msg" id="msg"></div><div class="rot">Gire o celular para jogar melhor</div></div>
+ <div class="bot"><div class="panel info" id="info"></div><div class="panel"><div class="cmds" id="cmds"></div></div><div class="mmw"><canvas id="mm" width="200" height="200"></canvas></div></div>
+</div>
+<div class="tip" id="tip"></div>
+<section class="scr on" id="title"><canvas id="tBg" aria-hidden="true"></canvas><div class="tbox">
+ <header class="thead"><svg class="temb" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#e0a83a"/><stop offset="1" stop-color="#7a4c10"/></linearGradient></defs><g fill="url(#tgG)" stroke="#3a2408" stroke-width="1.2"><path d="M50 6 L56 30 L50 26 L44 30Z"/><path d="M50 94 L56 70 L50 74 L44 70Z"/><path d="M6 50 L30 44 L26 50 L30 56Z"/><path d="M94 50 L70 44 L74 50 L70 56Z"/><path d="M19 19 L37 33 L31 34 L33 38Z"/><path d="M81 19 L63 33 L69 34 L67 38Z"/><path d="M19 81 L37 67 L31 66 L33 62Z"/><path d="M81 81 L63 67 L69 66 L67 62Z"/><circle cx="50" cy="50" r="17"/></g><circle cx="50" cy="50" r="10" fill="none" stroke="#3a2408" stroke-width="1.6"/><path d="M50 42 L53 50 L50 58 L47 50Z" fill="#3a2408"/></svg>
+ <h1 class="ttl">Era dos Deuses</h1><div class="tdiv"><i></i><b></b><i></i></div><p class="tsub">Estratégia em tempo real · mitologia · deuses que andam entre os mortais</p><button class="tbtn tart" id="bArtT">🎨 Arte e sprites</button> <button class="tbtn tart" id="bDiag">🩺 Diagnóstico de regras</button></header>
+ <div class="tpanel"><span class="cn a"></span><span class="cn b"></span><span class="cn c"></span><span class="cn d"></span>
+  <h2 class="tsec"><span>I</span>Escolha sua civilização</h2><div class="civs tcivs" id="civs"></div><div class="tsum" id="civSum"></div>
+  <h2 class="tsec"><span>II</span>Escolha seu deus maior</h2><div class="civs" id="majors"></div>
+  <h2 class="tsec"><span>III</span>Deuses menores do seu panteão (um por era)</h2><div id="minorsel"></div>
+  <div class="tgrid2"><div><h2 class="tsec"><span>IV</span>Inimigo</h2><div class="row"><div class="seg" id="enemy"></div></div></div>
+  <div><h2 class="tsec"><span>V</span>Adversários</h2><div class="row"><div class="seg" id="nopp"><button data-n="1" class="on">Contra 1 civilização</button><button data-n="2">Contra 2 civilizações</button><button data-n="3">Contra 3 civilizações</button></div><div class="seg" id="ffa" style="display:none"><button data-f="0" class="on">Todos contra todos</button><button data-f="1">Os inimigos aliados contra você</button></div><div class="seg" id="ally"><button data-a="0" class="on">Sem aliado</button><button data-a="1">Com aliado (IA)</button></div></div></div></div>
+  <div class="tstart"><div><h2 class="tsec">Dificuldade</h2><div class="seg" id="diff"><button data-d="0">Fácil</button><button data-d="1" class="on">Normal</button><button data-d="2">Difícil</button></div></div><button class="go tgo" id="bStart"><span>⚔ Começar partida</span></button></div>
+ </div><div class="tfoot"></div></div></section>
+<section class="scr" id="artPick"><div class="box" id="artBox" style="max-width:980px"></div></section>
+<section class="scr" id="godPick"><div class="box" id="godBox"></div></section>
+<section class="scr" id="endScr"><div class="box" id="endBox"></div></section>
