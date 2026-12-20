@@ -137,7 +137,7 @@ Object.assign(BT,{
 BT.barracks.trains=['inf','arc','hero'];BT.barracks.d='Treina infantaria, arqueiros e heróis.';
 BT.fortress.trains=['hero','elite'];BT.fortress.age=4;BT.fortress.d='Defesa poderosa. Treina heróis e, na Era Imperial, tropas de elite.';
 BT.wonder.age=5;BT.wonder.d='Era Imperial. Se ficar de pé por 3 minutos depois de pronta, você vence o jogo.';
-BT.house.d='+10 de população (máximo 70).';
+BT.house.d='+10 de população (máximo 100).';
 UT.cav.age=3;UT.siege.age=4;UT.scout.age=0;
 const BUILD_LIST=['house','store','farm','dock','barracks','market','temple','armory','tower','stable','fortress','siegews','wonder'];
 // ---------- Arsenal: linhas por era (só o nível mais alto de cada linha vale) ----------

@@ -227,5 +227,5 @@ const TECHS={
 const AGES=['','Era Arcaica','Era Clássica','Era Heroica','Era Mítica'];
 const AGECOST={2:{f:400},3:{f:800,g:500},4:{f:1000,g:1000,p:400}},AGETIME={2:30,3:45,4:60};
 const RES_N={f:'Comida',w:'Madeira',g:'Ouro',p:'Pedra',i:'Ferro',fav:'Favor'},RES_I={f:'🍖',w:'🪵',g:'🪙',p:'🪨',i:'🔩',fav:'✨'};
-const POPMAX=70;
+const POPMAX=100;
 
