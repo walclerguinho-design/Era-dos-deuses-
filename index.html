@@ -17589,6 +17589,13 @@ Object.assign(BT.tc,{cost:{w:350,p:250,g:150},time:90,age:2,d:'Nova cidade (a pa
 const tcWhy=(tx,ty,team)=>{const s=BT.tc.s,cx=tx+s/2,cy=ty+s/2;if(G.blds.filter(b=>b.team===team&&b.type==='tc'&&!b.dead).length>=3)return'máximo de 3 Centros da Cidade';if(tcs().some(b=>hyp(b.x-cx,b.y-cy)<20))return'muito perto de outro Centro da Cidade (mín. 20)';return''};
 {const cP=canPlace;canPlace=function(type,tx,ty,team){if(type==='tc'&&G&&G.t>1&&tcWhy(tx,ty,team))return false;return cP.apply(this,arguments)}}
 {const pW=placeWhy;placeWhy=function(type,tx,ty,team){if(type==='tc'&&G){const w=tcWhy(tx,ty,team);if(w)return w}return pW.apply(this,arguments)}}
+// celular: a barra de baixo não tem espaço para os botões de modo → caixa de seleção compacta ao lado da dificuldade
+{const mkSel=()=>{if(typeof IS_PC!=='undefined'&&IS_PC)return;const vis=e=>e&&e.getBoundingClientRect().width>0;const df=[document.getElementById('diff'),document.getElementById('nopp')].find(vis);if(!df||document.getElementById('modoSel'))return;
+ const en=document.getElementById('t2enemy')||document.getElementById('enemy');const s=document.createElement('select');s.id='modoSel';if(en)s.className=en.className;
+ s.style.cssText='margin-left:6px;max-width:150px;'+(en?'':'height:42px;border-radius:8px;font-weight:700');
+ s.innerHTML=Object.entries(MODOS).map(([k,m])=>'<option value="'+k+'">'+m.n+'</option>').join('');s.value=MODO;
+ s.onchange=()=>{MODO=s.value;document.querySelectorAll('#modo [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===MODO));const i=document.getElementById('modoInfo');if(i)i.textContent=MODOS[MODO].d};
+ df.insertAdjacentElement('afterend',s);if(en){const cs=getComputedStyle(en);s.style.height=cs.height;s.style.fontSize=cs.fontSize}};mkSel();setTimeout(mkSel,600);setTimeout(mkSel,2500);setInterval(()=>{const m=document.getElementById('modoSel');if(m&&!m.getBoundingClientRect().width&&document.getElementById('title')&&getComputedStyle(document.getElementById('title')).display!=='none'){m.remove();mkSel()}},1500)}
 requestAnimationFrame(loop);
 }
 </script>
