@@ -59,7 +59,7 @@ Object.assign(UT,{
  bugio:AN('Bugio-ruivo','🐒',26,40,'herd',{spd:.75,fs:2.4,r:.22,small:1}),
  tucano:AN('Tucano-de-bico-verde','🦜',6,12,'zigzag',{spd:.8,fs:2.6,r:.16,small:1}),
  jararaca:AN('Jararaca','🐍',18,10,'ambush',{atk:14,rate:2,spd:.4,fs:1.6,r:.16,ar:1.6,leash:2,small:1}),
- elefante:AN('Elefante-africano','🐘',720,900,'terr',{atk:24,rate:2,spd:.7,fs:2.2,r:.62,leash:7}),
+ elefanteaf:AN('Elefante-africano','🐘',720,900,'terr',{atk:24,rate:2,spd:.7,fs:2.2,r:.62,leash:7}),
  leaoaf:AN('Leão-africano','🦁',260,300,'aggro',{atk:18,rate:1.4,spd:.9,fs:3.3,r:.4,ar:4,leash:9}),
  hiena:AN('Hiena-malhada','🐾',110,110,'aggro',{atk:10,rate:1.2,spd:1,fs:3.1,r:.3,ar:3.6,leash:9}),
  girafa:AN('Girafa','🦒',320,520,'herd',{spd:.9,fs:3.2,r:.48}),
@@ -85,7 +85,7 @@ Object.assign(ETH,{
  bugio:{role:'prey',al:6,fid:3,coh:2.2,grp:1,act:[.5,.2,.3]},
  tucano:{role:'prey',al:5,fid:2,coh:2,small:1,act:[.55,.2,.25]},
  jararaca:{role:'ambush',al:2.5,act:[0,.2,.8]},
- elefante:{role:'terr',al:7,warn:4.5,charge:2.6,coh:3,drink:[120,200],grp:1,act:[.6,.2,.2],bluff:.5},
+ elefanteaf:{role:'terr',al:7,warn:4.5,charge:2.6,coh:3,drink:[120,200],grp:1,act:[.6,.2,.2],bluff:.5},
  leaoaf:{role:'pred',al:8,pack:1,coh:3,hunt:[180,300],prey:{zebra:1,gazelle:.8,girafa:.3,avestruz:.4},act:[.2,.15,.65],avoid:3.5,retreat:.3},
  hiena:{role:'pred',al:7,pack:1,coh:3,hunt:[130,220],prey:{gazelle:1,zebra:.6,avestruz:.3},act:[.3,.3,.4],avoid:3,retreat:.4},
  girafa:{role:'prey',al:10,fid:4.5,coh:3.2,drink:[300,500],grp:1,act:[.65,.15,.2]},
@@ -135,7 +135,7 @@ ETH.wolf.prey=Object.assign({},ETH.wolf.prey,{alce:.4,veado:.6});
  S.bugio={C:['#b05a2a','#7a3a1a','#3e1a0a'],belly:'#8a4a24',len:14,lw:2.6,foot:'paw',hb:-10,hf:10,hipY:-15,body:[[-10,-22,7.6,7],[1,-24,9.6,8.4],[10,-27,7,8]],nb:[12,-31],nl:3,nw:5,n0:-.6,ng:.4,na:-.9,h0:0,hg:.5,ha:-.2,hr:4,fur:'rgba(60,20,6,.45)',
   tail:(x,F,y0)=>{const sw=F.walk?Math.sin(F.ph)*1.5:0;x.strokeStyle=OL;x.lineWidth=3.6;x.beginPath();x.moveTo(-16,-24+y0);x.bezierCurveTo(-26,-30+y0,-28,-44+y0+sw,-20,-44+y0+sw);x.arc(-20,-40+y0+sw,4,-PI/2,PI*.8);x.stroke();x.strokeStyle='#7a3a1a';x.lineWidth=2.2;x.stroke()},
   head:(x,F,C,v)=>{furEll(x,-1,0,6.6,6.4,10,.3,0);fst(x,rg(x,-1,-2,7,C),1);ell(x,3,1,4,4.2);fst(x,'#2a1a14',.6);furEll(x,3,5,3.4,3,8,.3,0);fst(x,C[1],.4);eyeS(x,3.4,-.6,.8)}};
- S.elefante={C:['#9a9690','#77726c','#47433e'],belly:'#8a857e',len:30,lw:7.5,foot:'toe',hb:-16,hf:14,hipY:-30,body:[[-15,-42,12,12],[0,-44,17,14],[14,-44,11,13]],nb:[20,-48],nl:2,nw:11,n0:0,ng:.45,na:-.2,nk:-.4,h0:0,hg:.5,ha:-.15,hr:8,fur:'rgba(30,26,22,.25)',
+ S.elefanteaf={C:['#9a9690','#77726c','#47433e'],belly:'#8a857e',len:30,lw:7.5,foot:'toe',hb:-16,hf:14,hipY:-30,body:[[-15,-42,12,12],[0,-44,17,14],[14,-44,11,13]],nb:[20,-48],nl:2,nw:11,n0:0,ng:.45,na:-.2,nk:-.4,h0:0,hg:.5,ha:-.15,hr:8,fur:'rgba(30,26,22,.25)',
   tail:(x,F,y0)=>{L2(x,'#5a5650',1.4,[[-26,-46+y0],[-29,-36+y0]]);furEll(x,-29,-34+y0,1.4,2,5,.3,0);fst(x,'#2a2622',.4)},
   head:(x,F,C,v)=>{const sw=F.walk?Math.sin(F.ph)*.15:0;pth(x,[[-6,-8],[-16,-10,-17,6],[-10,12,-4,6]]);fst(x,lg(x,-17,0,-3,0,[C[2],C[1]]),1);ell(x,1,-1,9,9);fst(x,rg(x,-1,-4,11,C),1.2);
    x.save();x.translate(7,4);x.rotate(sw+(F.atk===2?-.6:0));pth(x,[[-2,-3],[4,4,3,14],[2,22],[-1,22],[0,12,-3,4]]);fst(x,lg(x,-3,0,4,0,[C[0],C[1]]),1);x.restore();pth(x,[[4,5],[12,8,14,4],[12,10,4,8]]);fst(x,'#f6eedc',.7);eyeS(x,3,-3,1)}};
@@ -173,7 +173,7 @@ ETH.wolf.prey=Object.assign({},ETH.wolf.prey,{alce:.4,veado:.6});
  const quadFn=(spec,sc)=>(x,F)=>{if(sc){x.save();x.scale(sc,sc)}faQuad(x,F,spec);if(sc)x.restore()};
  const REG=[['alce',quadFn(S.alce,1),[110,96]],['ursopolar',quadFn(S.ursopolar,1.05),[110,80]],['raposaart',quadFn(S.raposaart,.72),[72,52]],['lontra',quadFn(S.lontra,.9),[80,40]],['castor',quadFn(S.castor,.85),[70,40]],
   ['capivara',quadFn(S.capivara,1),[80,50]],['anta',quadFn(S.anta,1),[100,66]],['queixada',quadFn(S.queixada,.78),[70,46]],['veado',quadFn(S.veado,.9),[86,84]],['onca',quadFn(S.onca,1.05),[96,60]],['jaguatirica',quadFn(S.jaguatirica,.72),[70,46]],
-  ['bugio',quadFn(S.bugio,.8),[66,64]],['elefante',quadFn(S.elefante,1.6),[180,160]],['leaoaf',quadFn(S.leaoaf,1.1),[100,66]],['hiena',quadFn(S.hiena,.95),[80,56]],['girafa',quadFn(S.girafa,1.4),[130,210]],['zebra',quadFn(S.zebra,1),[100,90]],
+  ['bugio',quadFn(S.bugio,.8),[66,64]],['elefanteaf',quadFn(S.elefanteaf,1.6),[180,160]],['leaoaf',quadFn(S.leaoaf,1.1),[100,66]],['hiena',quadFn(S.hiena,.95),[80,56]],['girafa',quadFn(S.girafa,1.4),[130,210]],['zebra',quadFn(S.zebra,1),[100,90]],
   ['crocnilo',quadFn(S.crocnilo,1),[110,40]],['tucano',S._tucano,[50,46]],['pato',S._pato,[46,36]],['papagaiomar',S._papagaiomar,[44,40]],['avestruz',S._avestruz,[80,110]],['jararaca',S._jararaca,[60,34]],['sapo',S._sapo,[30,22]]];
  for(const[k,fn,dim]of REG){FA_DRAW[k]=fn;FA_DIM[k]=dim;PRO_DEF['an_'+k]={W:dim[0],H:dim[1],k:.5,fr:[]};PRO_DRAW['an_'+k]=fn}}
 // crocodilo-do-nilo segue a mesma regra de margem do jacaré
@@ -296,7 +296,7 @@ function populateShadar(P){const{farBase,spawnA,feat,shoreW,fishAt}=P;const T=(x
  feat((x,y)=>T(x,y)===1&&sm(x,y)>104&&farBase(x,y,12),(x,y)=>spawnA('zebra',x,y,ri(4,7),3),2);
  feat((x,y)=>T(x,y)===1&&sm(x,y)>104&&farBase(x,y,12),(x,y)=>spawnA('gazelle',x,y,ri(3,6),3),1);
  feat((x,y)=>T(x,y)===1&&sm(x,y)>108&&farBase(x,y,14),(x,y)=>spawnA('girafa',x,y,ri(2,4),3),1.2);
- feat((x,y)=>[1,0].includes(T(x,y))&&sm(x,y)>112&&farBase(x,y,18),(x,y)=>spawnA('elefante',x,y,ri(3,5),3),.8);
+ feat((x,y)=>[1,0].includes(T(x,y))&&sm(x,y)>112&&farBase(x,y,18),(x,y)=>spawnA('elefanteaf',x,y,ri(3,5),3),.8);
  feat((x,y)=>T(x,y)===1&&sm(x,y)>116&&farBase(x,y,26),(x,y)=>spawnA('leaoaf',x,y,ri(2,3),2),.5);
  feat((x,y)=>[1,2].includes(T(x,y))&&sm(x,y)>100&&farBase(x,y,22),(x,y)=>spawnA('hiena',x,y,ri(3,4),2),.7);
  feat((x,y)=>T(x,y)===4&&sm(x,y)>106&&farBase(x,y,14),(x,y)=>spawnA('hippo',x,y,ri(2,3),1.5),1.2);
@@ -409,7 +409,7 @@ function discardNow(u){if(!u||u.dead)return;u.discarding=true;u.dead=true;u.hp=0
 {const o0=openCreaturePick;openCreaturePick=function(){o0();try{document.querySelectorAll('#godBox [data-cr]').forEach(b=>{const k=b.dataset.cr,m=UT[k],li=b.querySelectorAll('li');const d=(MSK[k]&&MSK[k].desc)||(m.rng?'Ataca à distância':'Combate corpo a corpo');if(li[1]&&/undefined|^Criatura versátil/.test(li[1].textContent))li[1].textContent=d;if(!b.querySelector('.crcost')){const c=document.createElement('li');c.className='crcost';c.textContent='Custo: '+costTxt(m.cost);(li[1]||b).after(c)}})}catch(e){}}}
 // 5) Cadeia alimentar: herbívoros procuram comida conforme a dieta; carnívoros comem a carcaça até acabar;
 //    carniceiros aproveitam carcaças; predador sem comer por muito tempo enfraquece e morre; só nasce filhote onde há comida.
-const DIET={deer:'graze',rena:'graze',gazelle:'graze',zebra:'graze',capivara:'graze',lebre:'graze',rabbit:'graze',camel:'browse',alce:'browse',girafa:'browse',veado:'browse',anta:'browse',elefante:'browse',corca:'browse',
+const DIET={deer:'graze',rena:'graze',gazelle:'graze',zebra:'graze',capivara:'graze',lebre:'graze',rabbit:'graze',camel:'browse',alce:'browse',girafa:'browse',veado:'browse',anta:'browse',elefanteaf:'browse',corca:'browse',
  bugio:'fruit',tucano:'fruit',queixada:'fruit',boar:'fruit',peacock:'fruit',avestruz:'graze',pato:'water',castor:'tree',sapo:'water',hippo:'graze',bear:'fruit',foca:'fish',lontra:'fish',papagaiomar:'fish'};
 const SCAV={hiena:1,glutao:1,raposa:1,raposaart:1,ursopolar:1,bear:1,chacais:1,wolf:1,leaoaf:1,onca:1,croc:1,crocnilo:1};
 function foodSpot(u,diet){const T=G.map.tile;for(let k=0;k<26;k++){const a=R()*6.283,r=1+R()*9,x=u.x+Math.cos(a)*r,y=u.y+Math.sin(a)*r;if(!inMap(x,y))continue;const t=T[(y|0)*N+(x|0)];

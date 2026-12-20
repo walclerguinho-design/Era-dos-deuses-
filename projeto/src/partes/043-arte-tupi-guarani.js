@@ -52,6 +52,18 @@
   for(let i=0;i<7;i++)sh(x,'M'+(-8+i*2.6)+' -33l'+(-1+i*.3)+' -9 3 8Z',['#ff6a20','#ffb020','#e03a10'][i%3],.6);
   C(x,4,-30,1.6,'#ffe060');ln(x,'M6-27l10 2','#5a3a1a',2.2);E(x,16,-25,2.6,2,'#7a4a2a',1);x.globalAlpha=.5;C(x,18,-31-Math.sin(G_T()*3)*2,2.6,'#ddd');C(x,20,-37,2,'#eee');x.globalAlpha=1;
   limb(x,[[4,-14],[14,-6]],'#7a4024',3.6);ln(x,'M14-6l4 16','#6a4a2a',2.4);x.restore()},30);
+ // ===== Guerreiro do Queixada (tropa única tupi do Estábulo): guerreiro pintado de urucum, cocar e tacape, montado no queixada =====
+ if(!UT.queixadeiro){UT.queixadeiro=Object.assign({},UT.oyocav,{n:'Guerreiro do Queixada',ic:'🐗',civ:'tupi',hp:250,atk:14,spd:2.35,arm:2,cost:{f:90,g:80},vs:{arc:1.2,siege:1.25},sc:1});delete UT.queixadeiro.orig;
+  CIVS.tupi.un.queixadeiro='Guerreiro do Queixada';UNIQ.tupi='queixadeiro';if(!BT.stable.trains.includes('queixadeiro'))BT.stable.trains.push('queixadeiro')}
+ R('queixadeiro',170,150,.46,(x,F,tc)=>{peccary(x,F,1.2,0,0,0);
+  const y=-54-F.bob*1.2,sw=F.atk?Math.sin(F.ph*Math.PI*2)*1.1:0;x.save();x.translate(-4,y);
+  limb(x,[[-2,6],[7,15],[5,24]],'#8a4a2a',4.4);
+  sh(x,'M-8 6C-10-8-6-20 0-22C7-22 10-10 8 6Z',lg(x,0,-22,0,6,['#a0582e','#6e3a1c']),1.6);
+  ln(x,'M-6-14L7-14M-6-8L7-8','#c0281a',2.2);sh(x,'M-8 2L9 2 10 8-9 8Z',tc||'#3a6aa8',1.2);
+  C(x,1,-29,7.5,'#8a4a2a',1.8);sh(x,'M-6-33C-4-37 6-37 8-33L8-29-6-29Z','#1a1410',1);ln(x,'M-4-27l10 0','#c0281a',2);C(x,5,-30,1.4,'#120c08');
+  for(let i=0;i<9;i++){const a=-2.75+i*.31;x.save();x.translate(1+Math.cos(a)*6,-31+Math.sin(a)*6);x.rotate(a+Math.PI/2);x.fillStyle=['#e8301c','#f2c21c','#2a7ad8'][i%3];x.strokeStyle='rgba(40,20,10,.6)';x.lineWidth=.8;x.beginPath();x.ellipse(0,-7,2.6,8,0,0,Math.PI*2);x.fill();x.stroke();x.restore()}
+  x.save();x.translate(7,-16);x.rotate(-.5+sw);limb(x,[[0,0],[10,-6]],'#8a4a2a',3.8);x.translate(10,-6);x.rotate(.35);sh(x,'M-1.5 6L-1.5-18C-6-22-6-30 2-32C10-30 10-22 5-18L2.5 6Z',lg(x,0,-32,0,6,['#a8703c','#5a3418']),1.6);ln(x,'M-2-20l8 0M-2-24l8 0','#e8301c',1.6);x.restore();
+  x.restore()},30);
  // ===== Anta =====
  R('antam',180,130,.52,(x,F)=>quad(x,F,{L:92,H:46,lh:20,stride:8,lw:9,body:['#6a5e58','#4a403c','#2a2422'],belly:'#5a504a',leg:'#3a322e',legF:'#262020',
   foot:(x,fx,fy)=>E(x,fx+1,fy,5,2.6,'#1a1614',1),

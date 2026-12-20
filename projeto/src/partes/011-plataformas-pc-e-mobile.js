@@ -52,7 +52,7 @@ function groupKey(e){const m=/^Digit([1-9])$/.exec(e.code||'');if(!m||!G||$('#ti
  const g=(G.groups[n]||[]).filter(u=>!u.dead&&!u.hidden);if(!g.length){msg('Grupo '+n+' vazio. Use Ctrl ou Shift + '+n+' para criar.');return true}sel=g;selRes=null;renderPanel();
  const now=performance.now();if(now-(GROUPS_TAP[n]||0)<380){let cx=0,cy=0;g.forEach(u=>{cx+=u.x;cy+=u.y});CAM.x=isoX(cx/g.length,cy/g.length);CAM.y=isoY(cx/g.length,cy/g.length)}GROUPS_TAP[n]=now;return true}
 let ZT=null;
-function zoomAt(f,sx,sy){const z0=ZT?ZT.z:CAM.z;ZT={z:clamp(z0*f,.35,2.2),sx,sy}}
+function zoomAt(f,sx,sy){const z0=ZT?ZT.z:CAM.z;ZT={z:clamp(z0*f,.5,2.2),sx,sy}}
 function zoomTick(){if(!ZT)return;const nz=CAM.z+(ZT.z-CAM.z)*.22,w=toWorld(ZT.sx,ZT.sy);CAM.z=Math.abs(ZT.z-nz)<.002?ZT.z:nz;const s=toScreen(w.x,w.y);CAM.x+=(s.x-ZT.sx)/CAM.z;CAM.y+=(s.y-ZT.sy)/CAM.z;if(CAM.z===ZT.z)ZT=null}
 function openHelp(){let el=document.getElementById('helpScr');if(!el){el=document.createElement('section');el.className='scr';el.id='helpScr';document.body.appendChild(el)}const wasP=paused;paused=true;
  const R2=(k,d)=>'<tr><td>'+k.split(' ').map(x=>'<kbd>'+x+'</kbd>').join(' ')+'</td><td>'+d+'</td></tr>';

@@ -191,7 +191,7 @@ cv.addEventListener('pointermove',e=>{if(!G)return;const r=cv.getBoundingClientR
  if(e.pointerType==='mouse'){edge.x=x<12?-1:x>vw-12?1:0;edge.y=y<10?-1:y>vh-10?1:0}
  if(placing){const w=toWorld(x,y);const s=BT[placing].s;ghost={x:Math.round(w.x-s/2),y:Math.round(w.y-s/2)}}
  if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
- if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()];CAM.z=clamp(pinch.z*hyp(a.x-b.x,a.y-b.y)/pinch.d,.35,2.2);return}
+ if(pinch&&ptrs.size===2){const[a,b]=[...ptrs.values()];CAM.z=clamp(pinch.z*hyp(a.x-b.x,a.y-b.y)/pinch.d,.5,2.2);return}
  if(!downP)return;downP.moved+=Math.abs(dx)+Math.abs(dy);
  if(boxSel){boxSel.x1=x;boxSel.y1=y;return}
  if(downP.touch||downP.btn===1){CAM.x-=dx/CAM.z;CAM.y-=dy/CAM.z;const nw=performance.now(),dm=Math.max(4,nw-(downP.lt||nw-16));downP.vx=(downP.vx||0)*.5+(-dx/CAM.z/dm*1000)*.5;downP.vy=(downP.vy||0)*.5+(-dy/CAM.z/dm*1000)*.5;downP.lt=nw}});
@@ -221,7 +221,7 @@ const endP=e=>{if(!G)return;const r=cv.getBoundingClientRect(),x=e.clientX-r.lef
  renderPanel()};
 cv.addEventListener('pointerup',endP);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);downP=null;boxSel=null;pinch=null});
 cv.addEventListener('pointerleave',()=>{edge.x=edge.y=0});
-cv.addEventListener('wheel',e=>{e.preventDefault();CAM.z=clamp(CAM.z*(e.deltaY<0?1.1:.9),.35,2.2)},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();CAM.z=clamp(CAM.z*(e.deltaY<0?1.1:.9),.5,2.2)},{passive:false});
 mm.addEventListener('pointerdown',e=>{mmDrag(e);try{mm.setPointerCapture(e.pointerId)}catch(_){}mm.onpointermove=ev=>{if(ev.buttons||ev.pointerType!=='mouse')mmDrag(ev)}});
 mm.addEventListener('pointerup',()=>mm.onpointermove=null);
 mm.addEventListener('contextmenu',e=>{e.preventDefault();const r=mm.getBoundingClientRect(),w=miniToWorld((e.clientX-r.left)*mm.width/r.width,(e.clientY-r.top)*mm.height/r.height);if(sel.length&&sel[0].team===ME&&!sel[0].s)cmdUnits(sel,w.x,w.y)});

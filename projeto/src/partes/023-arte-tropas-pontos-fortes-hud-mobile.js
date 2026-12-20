@@ -43,6 +43,8 @@ function portraitOf(type,civ,team){const tc=TEAMC[team]||TEAMC[0],key=type+'|'+c
   for(let y=top;y<top+ch*.6&&fy<0;y+=2){let c=0;for(let x=Math.max(0,cx0-half*2|0);x<Math.min(W,cx0+half*2);x+=2)if(skin((y*W+x)*4))c++;if(c>=3)fy=y}
   if(fy>=0){let fx=0,fn=0;for(let y=fy;y<fy+ch*.1;y+=2)for(let x=Math.max(0,cx0-half*2|0);x<Math.min(W,cx0+half*2);x+=2)if(skin((y*W+x)*4)){fx+=x;fn++}
    if(fn){cx=fx/fn;side=Math.max(24,ch*.4);top2=Math.max(0,fy-side*.36)}}}
+ // criaturas míticas: retrato com o desenho inteiro (o recorte da cabeça pegava pedaços aleatórios nas criaturas novas)
+ if(myth){side=Math.max(24,Math.max(r-l,bot-top)*1.08);cx=(l+r)/2;top2=(top+bot)/2-side/2}
  const o=document.createElement('canvas');o.width=o.height=96;const x=o.getContext('2d');
  const g=x.createRadialGradient(40,34,6,48,48,64);g.addColorStop(0,'#6a5a46');g.addColorStop(1,'#2a2018');x.fillStyle=g;x.fillRect(0,0,96,96);
  x.drawImage(c,cx-side/2,top2,side,side,4,6,88,88);
