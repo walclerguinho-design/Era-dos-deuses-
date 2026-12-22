@@ -17343,6 +17343,9 @@ const tcWhy=(tx,ty,team)=>{const s=BT.tc.s,cx=tx+s/2,cy=ty+s/2;if(G.blds.filter(
  s.innerHTML=Object.entries(MODOS).map(([k,m])=>'<option value="'+k+'">'+m.n+'</option>').join('');s.value=MODO;
  s.onchange=()=>{MODO=s.value;document.querySelectorAll('#modo [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===MODO));const i=document.getElementById('modoInfo');if(i)i.textContent=MODOS[MODO].d};
  df.insertAdjacentElement('afterend',s);if(en){const cs=getComputedStyle(en);s.style.height=cs.height;s.style.fontSize=cs.fontSize}};mkSel();setTimeout(mkSel,600);setTimeout(mkSel,2500);setInterval(()=>{const m=document.getElementById('modoSel');if(m&&!m.getBoundingClientRect().width&&document.getElementById('title')&&getComputedStyle(document.getElementById('title')).display!=='none'){m.remove();mkSel()}},1500)}
+// Revisão 2026-12: o salvar/carregar não guardava a diplomacia (DIP) nem o modo (MODO), que ficam fora de G
+if(typeof snapState==='function'){const _snap=snapState;snapState=function(){if(G)G.dipSave=JSON.parse(JSON.stringify(DIP));return _snap.apply(this,arguments)}}
+if(typeof applyLoad==='function'){const _al=applyLoad;applyLoad=function(S){const r=_al.apply(this,arguments);try{if(G&&G.dipSave){Object.assign(DIP,G.dipSave);delete G.dipSave}if(G&&G.modo)MODO=G.modo}catch(e){}return r}}
 requestAnimationFrame(loop);
 }
 </script>

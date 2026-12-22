@@ -17605,6 +17605,9 @@ const tcWhy=(tx,ty,team)=>{const s=BT.tc.s,cx=tx+s/2,cy=ty+s/2;if(G.blds.filter(
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,0)}
 {const st=document.createElement('style');st.textContent='body.plat-mobile #title .gi-credit{top:auto;bottom:4px;left:6px;font-size:9px}body.plat-mobile #title .gi-credit span{top:auto;bottom:14px;width:300px}'+
  'body.plat-mobile #title .t2god .gi .gix{width:62%;height:62%;color:#f0cc6a}body.plat-mobile #title .civ:not(.on) .gix{color:#7a5418;filter:none}';document.head.appendChild(st)}
+// Revisão 2026-12: o salvar/carregar não guardava a diplomacia (DIP) nem o modo (MODO), que ficam fora de G
+if(typeof snapState==='function'){const _snap=snapState;snapState=function(){if(G)G.dipSave=JSON.parse(JSON.stringify(DIP));return _snap.apply(this,arguments)}}
+if(typeof applyLoad==='function'){const _al=applyLoad;applyLoad=function(S){const r=_al.apply(this,arguments);try{if(G&&G.dipSave){Object.assign(DIP,G.dipSave);delete G.dipSave}if(G&&G.modo)MODO=G.modo}catch(e){}return r}}
 requestAnimationFrame(loop);
 }
 </script>
